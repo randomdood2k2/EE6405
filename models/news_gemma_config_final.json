@@ -1,0 +1,23 @@
+{
+  "model_name": "google/embeddinggemma-300m",
+  "hidden": 768,
+  "dropout": 0.15,
+  "init_scheme": "xavier_normal",
+  "pooling": "cls",
+  "max_length": 256,
+  "freeze_backbone_epochs": 0,
+  "lr_backbone": 4.975371633130099e-05,
+  "lr_head": 0.001381196705015942,
+  "weight_decay": 3.341673466073402e-06,
+  "best_params": {
+    "hidden": 768,
+    "dropout": 0.15,
+    "init_scheme": "xavier_normal",
+    "pooling": "cls",
+    "max_length": 256,
+    "freeze_backbone_epochs": 0,
+    "lr_backbone": 4.975371633130099e-05,
+    "lr_head": 0.001381196705015942,
+    "weight_decay": 3.341673466073402e-06
+  }
+}

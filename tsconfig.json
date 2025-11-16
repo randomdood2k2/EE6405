@@ -1,0 +1,46 @@
+{
+  "compilerOptions": {
+    /* Language and Environment */
+    "target": "ES2020",                          /* Set the JavaScript language version for emitted JavaScript */
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],    /* Specify library files to be included in the compilation */
+    "module": "ES2020",                          /* Specify module code generation */
+    "moduleResolution": "node",                  /* Specify module resolution strategy */
+    
+    /* Emit */
+    "outDir": "./dist",                          /* Specify an output folder for all emitted files */
+    "sourceMap": true,                           /* Create source map files for debugging */
+    "removeComments": false,                     /* Disable emitting comments */
+    
+    /* Interop Constraints */
+    "esModuleInterop": true,                     /* Emit additional JavaScript to ease support for importing CommonJS modules */
+    "forceConsistentCasingInFileNames": true,    /* Ensure that casing is correct in imports */
+    "isolatedModules": true,                     /* Ensure each file can be safely transpiled without relying on other imports */
+    
+    /* Type Checking */
+    "strict": true,                              /* Enable all strict type-checking options */
+    "noImplicitAny": true,                       /* Error on expressions and declarations with an implied 'any' type */
+    "strictNullChecks": true,                    /* Enable strict null checks */
+    "strictFunctionTypes": true,                 /* Enable strict checking of function types */
+    "strictBindCallApply": true,                 /* Enable strict 'bind', 'call', and 'apply' methods on functions */
+    "strictPropertyInitialization": true,        /* Check for class properties that are declared but not set in the constructor */
+    "noImplicitThis": true,                      /* Error on 'this' expressions with an implied 'any' type */
+    "alwaysStrict": true,                        /* Parse in strict mode and emit "use strict" for each source file */
+    
+    /* Additional Checks */
+    "noUnusedLocals": true,                      /* Report errors on unused local variables */
+    "noUnusedParameters": true,                  /* Report errors on unused parameters */
+    "noImplicitReturns": true,                   /* Report error when not all code paths in function return a value */
+    "noFallthroughCasesInSwitch": true,         /* Report errors for fallthrough cases in switch statements */
+    
+    /* Completeness */
+    "skipLibCheck": true                         /* Skip type checking of all declaration files (*.d.ts) */
+  },
+  "include": [
+    "main.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
+

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarcasm Analysis Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Application Container -->
+    <main class="app-container">
+        <!-- Header Section -->
+        <header>
+            <h1>Sarcasm Analysis Dashboard</h1>
+            <p class="subtitle">Sarcasm Detection with Explainable AI</p>
+        </header>
+
+        <!-- Model Configuration Section -->
+        <section class="config-section">
+            <div class="config-card">
+                <label for="model-selector">
+                    <span class="label-text">Select Model:</span>
+                </label>
+                <select id="model-selector" class="model-dropdown">
+                    <!-- Options will be populated dynamically by TypeScript -->
+                </select>
+                
+                <!-- Model Information Display -->
+                <div id="model-about" class="model-about">
+                    <!-- Model description will be injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Input Section - Contains Multiple Forms -->
+        <section class="input-section">
+            <!-- Reddit Model Form -->
+            <div id="reddit-form" class="input-form" style="display: none;">
+                <h3>Reddit Comment Analysis</h3>
+                <div class="input-group">
+                    <label for="parent-comment">Parent Comment:</label>
+                    <textarea 
+                        id="parent-comment" 
+                        placeholder="Enter the parent comment..."
+                        rows="4"
+                    ></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="reply-comment">Reply Comment:</label>
+                    <textarea 
+                        id="reply-comment" 
+                        placeholder="Enter the reply comment..."
+                        rows="4"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Headline Model Form -->
+            <div id="headline-form" class="input-form" style="display: none;">
+                <h3>News Headline Analysis</h3>
+                <div class="input-group">
+                    <label for="headline-text">News Headline:</label>
+                    <textarea 
+                        id="headline-text" 
+                        placeholder="Enter a news headline..."
+                        rows="4"
+                    ></textarea>
+                </div>
+            </div>
+
+            <!-- Twitter Model Form -->
+            <div id="twitter-form" class="input-form" style="display: none;">
+                <h3>Tweet Analysis</h3>
+                <div class="input-group">
+                    <label for="tweet-text">Tweet:</label>
+                    <textarea 
+                        id="tweet-text" 
+                        placeholder="Enter a tweet (max 280 characters)..."
+                        rows="4"
+                        maxlength="280"
+                    ></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+            <button id="analyze-btn" class="btn btn-primary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                Analyze
+            </button>
+            <button id="example-btn" class="btn btn-secondary">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                </svg>
+                Load Example
+            </button>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="results-section" style="display: none;">
+            <!-- Loading Spinner -->
+            <div id="loader" class="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing text...</p>
+            </div>
+
+            <!-- Error Display -->
+            <div id="error-display" class="error-display" style="display: none;">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <p id="error-message"></p>
+            </div>
+
+            <!-- Results Content -->
+            <div id="results-content" class="results-content" style="display: none;">
+                <h2>Result</h2>
+                
+                <!-- Verdict Card -->
+                <div class="verdict-card" id="verdict-card">
+                    <div class="verdict-icon" id="verdict-icon"></div>
+                    <div class="verdict-text" id="verdict-text"></div>
+                </div>
+
+                <!-- Confidence Score Section -->
+                <h3>Confidence Score</h3>
+                <div class="confidence-container">
+                    <div class="confidence-bar">
+                        <div class="confidence-fill" id="confidence-fill"></div>
+                    </div>
+                    <span class="confidence-value" id="confidence-value"></span>
+                </div>
+
+                <!-- Model Information -->
+                <div class="model-info">
+                    <span class="info-label">Model Used:</span>
+                    <span class="info-value" id="model-used"></span>
+                </div>
+
+                <!-- Explainable AI Section -->
+                <h3>Explanation (Word-level Influence)</h3>
+                <div class="xai-container">
+                    <div class="xai-legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: hsla(0, 80%, 50%, 0.6);"></span>
+                            <span>Strong Sarcasm</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: hsla(210, 80%, 50%, 0.6);"></span>
+                            <span>Strong Non-Sarcasm</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: transparent; border: 1px solid var(--text-secondary);"></span>
+                            <span>Neutral</span>
+                        </div>
+                    </div>
+                    <div class="xai-heatmap" id="xai-heatmap">
+                        <!-- Token spans will be dynamically generated here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 meowwdib | EE6405</p>
+    </footer>
+
+    <!-- TypeScript Module (Vite processes this directly) -->
+    <script type="module" src="main.ts"></script>
+</body>
+</html>
+
