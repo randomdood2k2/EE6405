@@ -37,6 +37,11 @@ pip install -r requirements.txt
 
 **2. Download Required Files**
 
+Model weights (required):
+1. Download from: https://entuedu-my.sharepoint.com/:f:/g/personal/sinh0005_e_ntu_edu_sg/Eq6B0HMsHy1GiG_X-DdIisABf2cEENEBnFYByR43soTbfA?e=e3f64N
+2. Extract all model files
+3. Place in the `models/` directory
+
 GloVe embeddings for Reddit model:
 1. Download from: https://entuedu-my.sharepoint.com/:f:/g/personal/sinh0005_e_ntu_edu_sg/EuZbX_GwRbFInlzXdcxnW8sB1a7D38Lh1R-e2aMDVxslRg?e=7SDtUf
 2. Extract `amazon_glove_1600.txt`

@@ -24,7 +24,23 @@ cd backend
 pip install -r requirements.txt
 ```
 
-### 3. Download NLTK Data
+### 3. Download Model Weights (Required)
+
+All trained model weights must be downloaded before running the server.
+
+1. Download from: https://entuedu-my.sharepoint.com/:f:/g/personal/sinh0005_e_ntu_edu_sg/Eq6B0HMsHy1GiG_X-DdIisABf2cEENEBnFYByR43soTbfA?e=e3f64N
+2. Extract all model files
+3. Place them in the `models/` directory at project root
+
+Expected files:
+- `models/reddit_bilstm_model.pth`
+- `models/news_gemma_model.pt`
+- `models/news_gemma_config_final.json`
+- `models/twitter_model.safetensors`
+- `models/twitter_config.json`
+- `models/twitter_training_args.bin`
+
+### 4. Download NLTK Data
 
 NLTK will automatically download required tokenizer data on first run. To pre-download:
 
@@ -33,7 +49,7 @@ import nltk
 nltk.download('punkt')
 ```
 
-### 4. Download GloVe Embeddings (Required for Reddit Model)
+### 5. Download GloVe Embeddings (Required for Reddit Model)
 
 The Reddit BiLSTM model requires Amazon GloVe 1600-dimensional embeddings.
 
@@ -43,7 +59,7 @@ The Reddit BiLSTM model requires Amazon GloVe 1600-dimensional embeddings.
 
 Expected path: `embeddings/amazon_glove_1600.txt`
 
-### 5. Setup News Gemma Model (Optional)
+### 6. Setup News Gemma Model (Optional)
 
 The News Gemma model requires authentication with Hugging Face:
 
